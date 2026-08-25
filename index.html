@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小說閱讀器</title>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小說閱讀器</title>
+    
+    <!-- 引入思源黑體 (Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- 引入輕量級 Markdown 解析庫 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+    <!-- 引入輕量級 Markdown 解析庫 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 頂部導航列 (預設隱藏，往上滑時顯示) -->
+    <nav id="top-nav" class="hidden-nav">
+        <button onclick="showTOC()">返回目錄</button>
+        <button id="top-prev-btn" onclick="prevChapter()">上一章</button>
+        <button id="top-next-btn" onclick="nextChapter()">下一章</button>
+    </nav>
+
+    <!-- 目錄區塊 -->
+    <!-- 目錄與作品資訊區塊 -->
+    <div id="toc-container" class="container">
+        <!-- 書名與作者 -->
+        <h1 class="novel-title">劍仙勇者</h1>
+        <div class="author-name">作者：Milkycat</div>
+
+        <!-- 作品資訊區塊 -->
+        <div class="novel-info">
+            <!-- 一句話標語 -->
+            <div class="catchphrase">「這是一個劍與魔法的世界——但勇者的劍，是劍仙的劍」</div>
+            
+            <!-- 狀態與標籤 -->
+            <div class="meta-tags">
+                <span class="tag status">連載中</span>
+                <span class="tag genre">奇幻冒險</span>
+                <span class="tag keyword">#劍與魔法</span>
+                <span class="tag keyword">#群像劇</span>
+                <span class="tag keyword">#純愛</span>
+            </div>
+            
+            <!-- 作品簡介 -->
+            <div class="synopsis">
+                <p>被王國召來的白髮青年，只是一名連自己都不相信能夠拯救世界的勇者候選。</p>
+                <p>直到萬劍為他而鳴，他才終於背負起勇者之名，與魔法使、聖女及騎士大隊長組成勇者小隊，踏上討伐魔王的旅途。</p>
+                <p>然而，隨著旅途展開，他們逐漸發現——這個世界真正需要被斬斷的，遠不只是魔王。</p>
+            </div>
+        </div>
+
+        <hr class="toc-divider">
+
+        <!-- 章節列表 -->
+        <h2 class="toc-title">目錄</h2>
+        <ul id="toc-list">
+            <li class="loading">正在載入章節...</li>
+        </ul>
+    </div>
+
+    <!-- 閱讀區塊 -->
+    <div id="reader-container" class="container" style="display: none;">
+        <div id="content"></div>
+        <!-- 滑到最下方才會看到的底部導航 -->
+        <div class="bottom-nav">
+            <button id="bottom-prev-btn" onclick="prevChapter()">上一章</button>
+            <button onclick="showTOC()">回目錄</button>
+            <button id="bottom-next-btn" onclick="nextChapter()">下一章</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
